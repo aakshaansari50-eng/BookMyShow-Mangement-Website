@@ -1,0 +1,622 @@
+
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- FAQ HERO SECTION -->
+<div class="main_o">
+    <div class="main_o1 bg_back">
+        <section id="center" class="centre_o pt-5 pb-5">
+            <div class="container-xl">
+                <div class="row centre_o1 text-center">
+                    <div class="col-md-12">
+                        <h1 class="text-white font_60">Faqs</h1>
+                        <h5 class="mb-0 mt-3 fw-normal col_oran">
+                            Home <span class="mx-2 text-white">/</span> Faqs
+                        </h5>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- DASHED BORDER -->
+<section id="border">
+    <div class="container-xl">
+        <div class="row">
+            <div class="col-md-12">
+                <hr class="border_1">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section id="faq" class="p_3">
+    <div class="container-xl">
+        <div class="row">
+            <div class="col-md-12 text-center mb-4">
+                <h6 class="col_oran">HAVE QUESTIONS?</h6>
+                <h2>Frequently Asked Questions</h2>
+                <p class="mb-0">
+                    Find answers to common questions about our website.
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+
+            <!-- LEFT SIDE TABS -->
+            <div class="col-lg-4 col-md-4">
+                <div class="faq_left">
+                    <ul class="nav nav-pills flex-column" id="faq-tab" role="tablist">
+
+                        <li class="nav-item">
+                            <button class="nav-link active w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#home"
+                                type="button">
+                                General
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile"
+                                type="button">
+                                About Us
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile1"
+                                type="button">
+                                Pricing
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile2"
+                                type="button">
+                                Booking
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile3"
+                                type="button">
+                                Payment
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile4"
+                                type="button">
+                                Cancellation & Refunds
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile5"
+                                type="button">
+                                Visa & Insurance
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile6"
+                                type="button">
+                                Foreign Exchange
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile7"
+                                type="button">
+                                Hotels
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile8"
+                                type="button">
+                                My Account
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile9"
+                                type="button">
+                                Support
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link w-100 text-start"
+                                data-bs-toggle="pill" data-bs-target="#profile10"
+                                type="button">
+                                Contact Us
+                            </button>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE FAQ CONTENT -->
+            <div class="col-lg-8 col-md-8">
+                <div class="tab-content" id="faq-tabContent">
+
+                    <!-- GENERAL -->
+                    <div class="tab-pane fade show active" id="home">
+                        <h3 class="mb-4">General Questions</h3>
+
+                        <div class="accordion" id="generalAccordion">
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#general1">
+                                        What is this website?
+                                    </button>
+                                </h2>
+                                <div id="general1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#generalAccordion">
+                                    <div class="accordion-body">
+                                        This website allows users to explore movies,
+                                        check movie details, view show information
+                                        and book movie tickets online.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed"
+                                        type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#general2">
+                                        How can I use this website?
+                                    </button>
+                                </h2>
+                                <div id="general2"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#generalAccordion">
+                                    <div class="accordion-body">
+                                        You can browse movies, select your preferred
+                                        movie, choose a theatre and showtime,
+                                        and proceed with booking.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed"
+                                        type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#general3">
+                                        Do I need an account to book tickets?
+                                    </button>
+                                </h2>
+                                <div id="general3"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#generalAccordion">
+                                    <div class="accordion-body">
+                                        Yes, you may need to log in or create
+                                        an account to complete your booking.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ABOUT US -->
+                    <div class="tab-pane fade" id="profile">
+                        <h3 class="mb-4">About Us</h3>
+
+                        <div class="accordion" id="aboutAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#about1" type="button">
+                                        Who are we?
+                                    </button>
+                                </h2>
+                                <div id="about1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#aboutAccordion">
+                                    <div class="accordion-body">
+                                        We provide an easy platform for users
+                                        to discover movies and book tickets online.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#about2" type="button">
+                                        What services do we provide?
+                                    </button>
+                                </h2>
+                                <div id="about2"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#aboutAccordion">
+                                    <div class="accordion-body">
+                                        We provide movie information, showtime
+                                        details and online movie ticket booking.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRICING -->
+                    <div class="tab-pane fade" id="profile1">
+                        <h3 class="mb-4">Pricing Questions</h3>
+
+                        <div class="accordion" id="pricingAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#price1" type="button">
+                                        How are ticket prices decided?
+                                    </button>
+                                </h2>
+                                <div id="price1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#pricingAccordion">
+                                    <div class="accordion-body">
+                                        Ticket prices depend on the movie,
+                                        theatre, seat category and showtime.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#price2" type="button">
+                                        Are there any additional charges?
+                                    </button>
+                                </h2>
+                                <div id="price2"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#pricingAccordion">
+                                    <div class="accordion-body">
+                                        Applicable convenience fees and taxes
+                                        may be added during checkout.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOOKING -->
+                    <div class="tab-pane fade" id="profile2">
+                        <h3 class="mb-4">Booking Questions</h3>
+
+                        <div class="accordion" id="bookingAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#booking1" type="button">
+                                        How can I book movie tickets?
+                                    </button>
+                                </h2>
+                                <div id="booking1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#bookingAccordion">
+                                    <div class="accordion-body">
+                                        Select a movie, choose your theatre,
+                                        select the date and showtime, choose seats
+                                        and complete the payment.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#booking2" type="button">
+                                        Can I select my seats?
+                                    </button>
+                                </h2>
+                                <div id="booking2"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#bookingAccordion">
+                                    <div class="accordion-body">
+                                        Yes, you can select from the available
+                                        seats before completing your booking.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAYMENT -->
+                    <div class="tab-pane fade" id="profile3">
+                        <h3 class="mb-4">Payment Questions</h3>
+
+                        <div class="accordion" id="paymentAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#payment1" type="button">
+                                        Which payment methods are accepted?
+                                    </button>
+                                </h2>
+                                <div id="payment1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#paymentAccordion">
+                                    <div class="accordion-body">
+                                        Available payment methods are displayed
+                                        on the checkout page. These may include
+                                        UPI, cards and net banking.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#payment2" type="button">
+                                        What if my payment fails?
+                                    </button>
+                                </h2>
+                                <div id="payment2"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#paymentAccordion">
+                                    <div class="accordion-body">
+                                        Check your payment status and bank
+                                        statement. If the amount is deducted
+                                        but booking is not confirmed, contact support.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CANCELLATION -->
+                    <div class="tab-pane fade" id="profile4">
+                        <h3 class="mb-4">Cancellation & Refunds</h3>
+
+                        <div class="accordion" id="cancelAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#cancel1" type="button">
+                                        Can I cancel my booking?
+                                    </button>
+                                </h2>
+                                <div id="cancel1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#cancelAccordion">
+                                    <div class="accordion-body">
+                                        Cancellation depends on the theatre's
+                                        cancellation policy and booking conditions.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#cancel2" type="button">
+                                        How will I receive my refund?
+                                    </button>
+                                </h2>
+                                <div id="cancel2"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#cancelAccordion">
+                                    <div class="accordion-body">
+                                        Eligible refunds are generally processed
+                                        to the original payment method.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VISA & INSURANCE -->
+                    <div class="tab-pane fade" id="profile5">
+                        <h3 class="mb-4">Visa & Insurance</h3>
+
+                        <div class="accordion" id="visaAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#visa1" type="button">
+                                        Do I need a visa to book tickets?
+                                    </button>
+                                </h2>
+                                <div id="visa1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#visaAccordion">
+                                    <div class="accordion-body">
+                                        No visa is required for booking movie
+                                        tickets through this website.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOREIGN EXCHANGE -->
+                    <div class="tab-pane fade" id="profile6">
+                        <h3 class="mb-4">Foreign Exchange</h3>
+
+                        <div class="accordion" id="exchangeAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#exchange1" type="button">
+                                        Can I pay using foreign currency?
+                                    </button>
+                                </h2>
+                                <div id="exchange1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#exchangeAccordion">
+                                    <div class="accordion-body">
+                                        Payments are subject to the currencies
+                                        and payment methods supported by the
+                                        payment gateway.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HOTELS -->
+                    <div class="tab-pane fade" id="profile7">
+                        <h3 class="mb-4">Hotels</h3>
+
+                        <div class="accordion" id="hotelAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#hotel1" type="button">
+                                        Can I book hotels here?
+                                    </button>
+                                </h2>
+                                <div id="hotel1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#hotelAccordion">
+                                    <div class="accordion-body">
+                                        This website is designed for movie
+                                        discovery and movie ticket booking.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MY ACCOUNT -->
+                    <div class="tab-pane fade" id="profile8">
+                        <h3 class="mb-4">My Account</h3>
+
+                        <div class="accordion" id="accountAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#account1" type="button">
+                                        How can I create an account?
+                                    </button>
+                                </h2>
+                                <div id="account1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#accountAccordion">
+                                    <div class="accordion-body">
+                                        Open the registration page, enter
+                                        the required details and submit
+                                        the registration form.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#account2" type="button">
+                                        I forgot my password. What should I do?
+                                    </button>
+                                </h2>
+                                <div id="account2"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#accountAccordion">
+                                    <div class="accordion-body">
+                                        Use the Forgot Password option on
+                                        the login page to reset your password.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUPPORT -->
+                    <div class="tab-pane fade" id="profile9">
+                        <h3 class="mb-4">Support Questions</h3>
+
+                        <div class="accordion" id="supportAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#support1" type="button">
+                                        How can I contact customer support?
+                                    </button>
+                                </h2>
+                                <div id="support1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#supportAccordion">
+                                    <div class="accordion-body">
+                                        You can contact us through the
+                                        Contact Us page or the support
+                                        details provided on our website.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTACT US -->
+                    <div class="tab-pane fade" id="profile10">
+                        <h3 class="mb-4">Contact Us</h3>
+
+                        <div class="accordion" id="contactAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#contact1" type="button">
+                                        How can I reach your team?
+                                    </button>
+                                </h2>
+                                <div id="contact1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#contactAccordion">
+                                    <div class="accordion-body">
+                                        Visit our Contact Us page and
+                                        submit your query. Our team will
+                                        assist you.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

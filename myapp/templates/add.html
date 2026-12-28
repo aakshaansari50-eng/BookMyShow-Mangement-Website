@@ -1,0 +1,161 @@
+{% extends 'mheader.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ADD MOVIE HERO -->
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-between align-items-center">
+
+            <div class="col-lg-5">
+                <div class="intro-excerpt">
+                    <h1>Add Movie</h1>
+                    <p class="mb-4">
+                        Add your favourite movies with category, price,
+                        description and image.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="hero-img-wrap">
+                    <img src="{% static 'img/12.jpg' %}" class="img-fluid">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END HERO -->
+
+<!-- SUCCESS MESSAGE -->
+{% if msg %}
+<div class="container mt-3">
+    <div class="alert alert-success" role="alert">
+        {{ msg }}
+    </div>
+</div>
+{% endif %}
+
+<!-- ADD MOVIE FORM -->
+<div class="untree_co-section">
+    <div class="container">
+
+        <div class="block">
+            <div class="row justify-content-center">
+
+                <div class="col-md-8 col-lg-8 pb-4">
+
+                    <h2 class="mb-4">Movie Information</h2>
+
+                    <form method="POST"
+                          action="{% url 'add' %}"
+                          enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <div class="row">
+
+                            <!-- CATEGORY -->
+                            <div class="col-12">
+                                <div class="form-group mb-3">
+                                    <label class="text-black">
+                                        Movie Category
+                                    </label>
+
+                                    <select name="mcategory"
+                                            class="form-control"
+                                            required>
+
+                                        <option value="" hidden>
+                                            ----Category----
+                                        </option>
+
+                                        <option value="bollywood">Bollywood</option>
+                                        <option value="hollywood">Hollywood</option>
+                                        <option value="south">South Indian</option>
+
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- MOVIE NAME -->
+                            <div class="col-12">
+                                <div class="form-group mb-3">
+                                    <label class="text-black">
+                                        Movie Name
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="mname"
+                                           placeholder="Enter Movie Name"
+                                           required>
+                                </div>
+                            </div>
+
+                            <!-- PRICE -->
+                            <div class="col-12">
+                                <div class="form-group mb-3">
+                                    <label class="text-black">
+                                        Movie Price
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           name="mprice"
+                                           placeholder="Enter Movie Price"
+                                           required>
+                                </div>
+                            </div>
+
+                            <!-- DESCRIPTION -->
+                            <div class="col-12">
+                                <div class="form-group mb-3">
+                                    <label class="text-black">
+                                        Description
+                                    </label>
+
+                                    <textarea class="form-control"
+                                              name="mdesc"
+                                              rows="4"
+                                              placeholder="Enter Movie Description"
+                                              required></textarea>
+                                </div>
+                            </div>
+
+                            <!-- IMAGE -->
+                            <div class="col-12">
+                                <div class="form-group mb-3">
+                                    <label class="text-black">
+                                        Movie Image
+                                    </label>
+
+                                    <input type="file"
+                                           class="form-control"
+                                           name="mimage"
+                                           accept="image/*"
+                                           required>
+                                </div>
+                            </div>
+
+                            <!-- BUTTON -->
+                            <div class="col-12 mt-3">
+                                <button type="submit"
+                                    class="btn button d-block btn-primary-hover-outline">
+                                    Add Movie
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

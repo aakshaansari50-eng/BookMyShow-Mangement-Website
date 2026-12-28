@@ -1,0 +1,119 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- REGISTER BANNER -->
+<div class="main_o main">
+    <div class="main_o1 bg_back">
+
+        <section id="center" class="centre_o pt-5 pb-5">
+            <div class="container-xl">
+                <div class="row centre_o1 text-center">
+                    <div class="col-md-12">
+                        <h1 class="text-white font_60">Profile</h1>
+                        <h5 class="mb-0 mt-3 fw-normal col_oran">
+                            <a class="text-light" href="#">Home</a>
+                            <span class="mx-2 text-muted">/</span> Profile
+                        </h5>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+
+
+<!-- REGISTER FORM -->
+<section id="login" class="p_3">
+    <div class="container-xl">
+        <div class="row login_1">
+            <div class="col-md-12">
+
+                <div class="login_1m p-5 px-4 w-50 mx-auto bg-light">
+
+                    <h3 class="text-center mb-4">Update Profile</h3>
+
+                    {% if msg %}
+                    <div class="alert alert-success">
+                        {{ msg }}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST"
+                        action="{% url 'uprofile' %}"
+                          enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+
+                        <!-- Full Name -->
+                        <h6 class="mb-3 fw-bold mt-4">Full Name</h6>
+                        <input class="form-control"
+                               placeholder="Enter Full Name" 
+                               value="{{ user.name }}"
+                               type="text"
+                               name="name"
+                               required>
+
+                        <!-- Email -->
+                        <h6 class="mb-3 fw-bold mt-4">Email Address</h6>
+                        <input class="form-control"
+                               placeholder="Enter Email Address"
+                                value="{{ user.email }}"
+                               type="email"
+                               name="email"
+                               required readonly>
+
+                        <!-- Mobile -->
+                        <h6 class="mb-3 fw-bold mt-4">Mobile Number</h6>
+                        <input class="form-control"
+                               placeholder="Enter Mobile Number"
+                               type="tel"
+                               name="mobile"
+                                value="{{ user.mobile }}"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required>
+
+                        <!-- Password -->
+                        <h6 class="mb-3 fw-bold mt-4">Password</h6>
+                        <input class="form-control"
+                               placeholder="Enter Password"
+                               type="password"
+                               value="{{ user.password }}"
+                               name="password"
+                               required>
+
+
+                        <!-- Profile Image -->
+                        <h6 class="mb-3 fw-bold mt-4">Profile Image</h6>
+                        <img src="{{user.profile.url}}" alt="" height="100px">
+                        <input type="file" class="form-control" id="profile" name="profile">
+                        <a href="{% url 'changepass' %}" class="mt-4 d-block text-center">Change Password</a>
+                        
+
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="mt-4">
+                            <button type="submit"
+                                    class="button d-block text-center w-100">
+                                UPDATE PROFILE
+                            </button>
+                            
+                        </div>
+                        
+                    </form>
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

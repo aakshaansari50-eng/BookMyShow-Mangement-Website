@@ -1,0 +1,99 @@
+{% extends 'mheader.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- VIEW MOVIES HERO -->
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-between align-items-center">
+
+            <div class="col-lg-5">
+                <div class="intro-excerpt">
+                    <h1>View Movies</h1>
+                    <p class="mb-4">
+                        View and manage your added movies.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="hero-img-wrap">
+                    <img src="{% static 'img/12.jpg' %}" class="img-fluid">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MOVIE LIST -->
+<div class="untree_co-section">
+    <div class="container">
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <h2>My Movies</h2>
+
+                <a href="{% url 'add' %}" class="btn btn-primary mt-2">
+                    Add New Movie
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+
+            {% for i in movie %}
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    <img src="{{ i.mimage.url }}"
+                         class="card-img-top"
+                         style="height:300px; object-fit:cover;"
+                         alt="{{ i.mname }}">
+
+                    <div class="card-body">
+
+                        <h4>{{ i.mname }}</h4>
+
+                        <p>
+                            <b>Category:</b> {{ i.mcategory }}
+                        </p>
+
+                        <p>
+                            <b>Price:</b> ₹{{ i.mprice }}
+                        </p>
+
+                        <p>{{ i.mdesc }}</p>
+
+                        <a href="{% url 'edit' i.id %}"
+                           class="btn btn-primary">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete' i.id %}"
+                           class="btn btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this movie?')">
+                            Delete
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+                <h4>No Movies Added Yet!</h4>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="untree_co-section" style="padding-top: 120px; padding-bottom: 100px;">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card shadow p-4 text-center">
+
+                    <h2 class="mb-4">Movie Ticket Payment</h2>
+
+                    <h4>{{ booking.movie.mname }}</h4>
+
+                    <p>Tickets: {{ booking.qty }}</p>
+
+                    <h3 class="text-primary mb-4">
+                        Total Amount: ₹{{ booking.price }}
+                    </h3>
+
+                    <button type="button" id="pay-btn"
+                            class="btn btn-primary btn-lg w-100">
+                        Pay Now
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Payment Details Form -->
+<form method="POST"
+      action="{% url 'success' booking.id %}"
+      id="success-form">
+
+    {% csrf_token %}
+
+    <input type="hidden" name="payment_id" id="payment_id">
+    <input type="hidden" name="order_id" id="order_id">
+    <input type="hidden" name="signature" id="signature">
+
+</form>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+    var options = {
+
+        "key": "{{ key_id }}",
+        "amount": "{{ amount }}",
+        "currency": "INR",
+        "name": "Movie Booking",
+        "description": "{{ booking.movie.mname|escapejs }}",
+        "order_id": "{{ order_id }}",
+
+        "handler": function (response) {
+
+            document.getElementById('payment_id').value =
+                response.razorpay_payment_id;
+
+            document.getElementById('order_id').value =
+                response.razorpay_order_id;
+
+            document.getElementById('signature').value =
+                response.razorpay_signature;
+
+            document.getElementById('success-form').submit();
+
+        },
+
+        "theme": {
+            "color": "#3399cc"
+        }
+
+    };
+
+    var rzp = new Razorpay(options);
+
+    document.getElementById('pay-btn').onclick = function(e) {
+
+        rzp.open();
+        e.preventDefault();
+
+    };
+
+</script>
+
+{% endblock %}

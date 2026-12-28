@@ -1,0 +1,59 @@
+```html
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="untree_co-section" style="padding-top: 120px; padding-bottom: 80px;">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+
+                <div class="card shadow p-4">
+
+                    <div class="text-center mb-4">
+                        <h2 class="text-success">Payment Successful!</h2>
+                        <h4>Your Movie Ticket</h4>
+                    </div>
+
+                    <hr>
+
+                    <h3 class="text-center mb-4">
+                        {{ booking.movie.mname }}
+                    </h3>
+
+                    <p><b>Ticket ID:</b> {{ booking.id }}</p>
+                    <p><b>Customer:</b> {{ booking.user.name }}</p>
+                    <p><b>Show Date:</b> {{ booking.show_date }}</p>
+                    <p><b>Show Time:</b> {{ booking.show_time }}</p>
+                    <p><b>Total Tickets:</b> {{ booking.qty }}</p>
+                    <p><b>Total Amount:</b> ₹{{ booking.price }}</p>
+                    <p><b>Payment ID:</b> {{ payment_id }}</p>
+
+                    <hr>
+
+                    <h5 class="text-success text-center">
+                        Payment Status: PAID
+                    </h5>
+
+                    <div class="text-center mt-4">
+
+                        
+
+                        <a href="{% url 'my_bookings' %}"
+                           class="btn btn-secondary">
+                            My Bookings
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="untree_co-section" style="padding-top: 100px; padding-bottom: 80px;">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <h2 class="text-center mb-4">Book Movie Ticket</h2>
+
+                <div class="card shadow p-4">
+
+                    <h4>{{ movie.mname }}</h4>
+
+                    <p>Category: {{ movie.mcategory }}</p>
+
+                    <h5>Ticket Price: ₹{{ movie.mprice }}</h5>
+
+                    <hr>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <label class="mb-2">Show Date</label>
+
+                        <input type="date"
+                               name="show_date"
+                               class="form-control mb-3"
+                               required>
+
+                        <label class="mb-2">Show Time</label>
+
+                        <select name="show_time"
+                                class="form-control mb-3"
+                                required>
+
+                            <option value="">Select Show Time</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="2:00 PM">2:00 PM</option>
+                            <option value="6:00 PM">6:00 PM</option>
+                            <option value="9:00 PM">9:00 PM</option>
+
+                        </select>
+
+                        <label class="mb-2">Number of Persons / Tickets</label>
+
+                        <div class="d-flex align-items-center justify-content-center mb-4"
+                             style="gap: 20px;">
+
+                            <button type="button"
+                                    class="btn btn-outline-primary btn-lg"
+                                    onclick="changeQty(-1)">
+                                −
+                            </button>
+
+                            <input type="number"
+                                   name="qty"
+                                   id="qty"
+                                   value="1"
+                                   class="form-control text-center"
+                                   min="1"
+                                   readonly
+                                   style="max-width: 100px; font-size: 20px;">
+
+                            <button type="button"
+                                    class="btn btn-outline-primary btn-lg"
+                                    onclick="changeQty(1)">
+                                +
+                            </button>
+
+                        </div>
+
+                        <div class="p-4 mb-4"
+                             style="background: #f0fff4; border: 1px solid #b7e4c7; border-radius: 12px;">
+
+                            <h4 class="text-success text-center mb-3">
+                                🎉 Special Offers
+                            </h4>
+
+                            <p>6–10 Tickets: <b>10% OFF</b></p>
+                            <p>11+ Tickets: <b>15% OFF</b></p>
+
+                            <hr>
+
+                            <p>Total Price: ₹<span id="total">{{ movie.mprice }}</span></p>
+
+                            <p>Discount: <span id="discount">0</span>%</p>
+
+                            <h5 class="text-success">
+                                Final Price: ₹<span id="final">{{ movie.mprice }}</span>
+                            </h5>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            Confirm Booking
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+function changeQty(value) {
+
+    let qty = document.getElementById("qty");
+
+    qty.value = parseInt(qty.value) + value;
+
+    if (qty.value < 1) {
+        qty.value = 1;
+    }
+
+    let total = {{ movie.mprice }} * qty.value;
+    let discount = 0;
+
+    if (qty.value > 10) {
+        discount = 15;
+    }
+    else if (qty.value > 5) {
+        discount = 10;
+    }
+
+    let price = total - (total * discount / 100);
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("discount").innerText = discount;
+    document.getElementById("final").innerText = price.toFixed(2);
+
+}
+
+</script>
+
+{% endblock %}

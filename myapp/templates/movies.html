@@ -1,0 +1,91 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- MOVIE HERO -->
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-between align-items-center">
+
+            <div class="col-lg-5">
+                <div class="intro-excerpt">
+                    <h1>Explore Movies</h1>
+                    <p class="mb-4">
+                        Discover and buy your favourite movies.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="hero-img-wrap">
+                    <img src="{% static 'img/12.jpg' %}" class="img-fluid">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MOVIE SECTION -->
+<div class="untree_co-section product-section before-footer-section">
+    <div class="container">
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <h2>Available Movies</h2>
+                <p>Choose your favourite movie.</p>
+            </div>
+        </div>
+
+        <div class="row">
+
+            {% for i in movie %}
+
+            <div class="col-12 col-md-4 col-lg-3 mb-4">
+
+                <div class="product-card">
+
+                    <a class="product-item" href="{% url 'book_ticket' i.id %}">
+                        <img src="{{ i.mimage.url }}"
+                             class="img-fluid product-thumbnail"
+                             alt="{{ i.mname }}">
+
+                        <h3 class="product-title">{{ i.mname }}</h3>
+
+                        <p class="mb-2">{{ i.mcategory }}</p>
+                        <p class="mb-2">{{ i.mdesc}}</p>
+
+                        <strong class="product-price">
+                            ₹{{ i.mprice }}
+                        </strong>
+
+                    </a>
+
+                    <div class="text-center mt-3 mb-3">
+
+                        <a href="{% url 'book_ticket' i.id %}"
+                           class="btn btn-primary px-4 py-2">
+                            Buy Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+                <h3>No Movies Available!</h3>
+                <p>Please check again later.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
