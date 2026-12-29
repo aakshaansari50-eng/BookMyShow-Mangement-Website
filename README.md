@@ -33,14 +33,6 @@ BookMyShow/
 
 *Note: Update the folder names according to your actual Django project structure.*
 
-## Screenshots
-
-Add your actual project screenshots inside the `screenshots/` folder.
-
-- **Home Page:** `![Home Page](screenshots/home.png)`
-- **Movie Listing:** `![Movie Listing](screenshots/movies.png)`
-- **Movie Details:** `![Movie Details](screenshots/movie-details.png)`
-- **Ticket Booking:** `![Ticket Booking](screenshots/booking.png)`
 
 ## Installation Guide
 
